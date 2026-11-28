@@ -6,6 +6,7 @@ use App\Models\Task;
 use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Hash;
 
 class DatabaseSeeder extends Seeder
 {
@@ -17,9 +18,12 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         User::create([
+            'name' => 'Camacho Developer',
             'username' => 'camacho_dev',
             'full_name' => 'Camacho Developer',
             'email' => 'camacho@example.com',
+            'email_verified_at' => now(),
+            'password' => Hash::make('password'),
         ]);
 
         $today = now()->toDateString();

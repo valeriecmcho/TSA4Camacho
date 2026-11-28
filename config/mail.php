@@ -115,4 +115,16 @@ return [
         'name' => env('MAIL_FROM_NAME', env('APP_NAME', 'Laravel')),
     ],
 
+    /*
+    |--------------------------------------------------------------------------
+    | Task Completed Notification Recipient
+    |--------------------------------------------------------------------------
+    |
+    | The email address that receives a notification whenever a task's status
+    | is changed to "done". Defaults to the FROM address when not set.
+    |
+    */
+
+    'task_completed_recipient' => env('MAIL_TASK_COMPLETED_RECIPIENT', env('MAIL_FROM_ADDRESS', 'admin@example.com')),
+
 ];

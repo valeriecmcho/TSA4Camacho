@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Task;
 use App\Models\User;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\View\View;
 
 class PageController extends Controller
@@ -11,7 +12,8 @@ class PageController extends Controller
     public function welcome(): View
     {
         $today = today();
-        $tasks = Task::whereDate('task_date', $today)
+        $tasks = Task::where('is_archived', false)
+            ->whereDate('task_date', $today)
             ->orderBy('id')
             ->get();
 
@@ -21,20 +23,10 @@ class PageController extends Controller
         ]);
     }
 
-    public function tasks(): View
-    {
-        $tasks = Task::orderBy('task_date')
-            ->orderBy('id')
-            ->get();
-
-        return view('tasks', [
-            'tasks' => $tasks,
-        ]);
-    }
-
     public function profile(): View
     {
-        $user = User::first();
+        // Show the authenticated user if logged in, otherwise fall back to the seeded user
+        $user = Auth::user() ?? User::first();
 
         return view('profile', [
             'user' => $user,
